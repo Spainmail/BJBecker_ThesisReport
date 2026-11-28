@@ -124,23 +124,31 @@ Addressables loading using prefabs as scenes:
 Scene loading breakdown:<br>
 | |Basic|Async|Addressables<br>(Scenes)|Addressables<br>(Prefabs)|
 |---|---|---|---|---|
-|<b>Highest load time</b>| 0.0199999921023846 sec | 0.866329094045796 sec | N/A | N/A |
-|<b>Lowest load time</b>| 0.0199999921023846 sec | 0.0280337932053953 sec | N/A | N/A |
+|<b>Highest load time</b>| 0.0199999921023846 sec* | 0.866329094045796 sec | N/A** | N/A** |
+|<b>Lowest load time</b>| 0.0199999921023846 sec* | 0.0280337932053953 sec | N/A** | N/A** |
 |<b>Average FPS</b>| 191,6 | 208,4 | 205,2 | 173,5 |
 |<b>Average MS/Frame</b>| 5,22ms | 4,80ms | 4,87ms | 5,76ms |
 |<b>Highest MS/Frame</b>| 868,74ms | 216,56ms | 182,02ms | 1544,54ms |
 |<b>Lowest MS/Frame</b>| 1,51ms | 1,34ms | 1,23ms | 1,57ms |
+<br>
+* Due to when Unity's SceneManagement considers a scene loaded, all values derived for loading times with this method show the same result.<br>
+** Figuring out how to accurately record the load-in times for Addressables proved too time-consuming, but should technically be possible. Rather than inaccurate results I opted to forego this category.<br>
+
+<br><br><br><br>
+<h2>Reflections</h2>
+<br>
+
+
+
 
 
 <br><br>
-Why loading TIMES cannot be properly compared. (At least not basic loading).<br>
-&nbsp;&nbsp;&nbsp;&nbsp; - Before that though, give it one last try with assistance.<br>
-&nbsp;&nbsp;&nbsp;&nbsp; - Basic loading (Scenemanagement.LoadScene()) seems to consider the scene completely loaded once it itself is instantiated and present in the scene rather than when it AND all in its heirarchy is loaded (double check).<br>
-&nbsp;&nbsp;&nbsp;&nbsp; - MEDIA: Show load times being exactly the same every instance for basic loading.<br>
-Frametime data comparisons sectioned by load type and area (north, south, south_rocks).<br>
-&nbsp;&nbsp;&nbsp;&nbsp; - MEDIA: Frame time PNGs vertically stacked, and cut/trimmed to line up in terms of when a load occurs.<br>
-Analyzing above frametime data (including initial hickups when starting and when FIRST loading a scene).<br>
-&nbsp;&nbsp;&nbsp;&nbsp; - Table describing gains, losses?<br>
+- Basic loading (Scenemanagement.LoadScene()) seems to consider the scene completely loaded once it itself is instantiated and present in the scene rather than when it AND all in its heirarchy is loaded (double check).<br>
+- MEDIA: All load times being identical.
+- Crowning the winners (also asset streaming).<br>
+- Decided best option for various scenarios.<br>
+- MEDIA: the fourway split gif/video
+
 <br>
 Basic (Scenemanagement.LoadScene())	Async (Scenemanagement.LoadSceneAsync())	Addressables (Addressables.LoadSceneAsync())	Addressables Prefab/GameObject (Addressables.LoadAssetAsync())
 Frame Time Comparison	High (lowers with subsequent loads?).	Medium (lowers with subsequent loads?).	Low	???
@@ -148,19 +156,8 @@ Positives	Simplest to implement.	Lower frame time spikes than basic loading.
 Almost as simple to implement as basic scene streaming.		
 Negatives	Largest frame time spikes?		Puzzling together addressables groups and structuring scenes around them.	Puzzling together addressables groups and structuring scenes around them.
 <br><br>
-(FPS comparisons before and after batching draw calls / static batching (remember to mention amount of GOs in scene/visible).) - Maybe not relevant enough to make it into this section?<br>
-&nbsp;&nbsp;&nbsp;&nbsp; - MEDIA: If it is though, but that FPS comparison gif here.<br>
-Take-aways in terms of frame time spikes, rather than actual time it takes to load a scene.<br>
-M&nbsp;&nbsp;&nbsp;&nbsp; - EDIA: PNG of the best frame time graph I had over the course of the project. - Hopefully from the final week of recording!<br>
-Take-aways for addressable gameobjects, again in terms of frame time spikes.<br>
-<br><br><br><br>
-
-<h2>Reflections</h2>
-<br>
-
-Best of the best<br>
-Tangentials<br>
 
 <br><br><br><br>
-TO DO/Skeleton text:<br>
+Sources and references:<br>
 - Add links to addressables tutorial and batching draw calls tutorial.
+- Talks
