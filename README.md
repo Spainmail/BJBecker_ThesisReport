@@ -138,23 +138,32 @@ Scene loading breakdown:<br>
 <h2>Reflections</h2>
 <br>
 
-
-
-
-
+Let's get it out of the way: The data on load times is largely useless. The "default" way SceneManagement loads scenes means loading time will show the same time every time.<br>
+For Addressables, it should be possible to record accurate (or close-to accurate) data of loading times, but as this would have required refactoring some of the streaming functions I did not spend the extra time to investigate this thoroughly. As the loading time comparisons were a secondary goal, the decision felt justifiable.<br>
+<img width="882" height="149" alt="PerformanceLog_20261123_0940 (Basic (Trees)) txt - Notepad 2026-11-26 21_17_04" src="https://github.com/user-attachments/assets/8a1aab35-7076-4fea-836b-cc1271f50bbd" />
 <br><br>
-- Basic loading (Scenemanagement.LoadScene()) seems to consider the scene completely loaded once it itself is instantiated and present in the scene rather than when it AND all in its heirarchy is loaded (double check).<br>
-- MEDIA: All load times being identical.
-- Crowning the winners (also asset streaming).<br>
-- Decided best option for various scenarios.<br>
-- MEDIA: the fourway split gif/video
 
+On to streaming assets (prefabs in this case): For this I compared basic instantiation to Addressables being loaded asynchronously. This was quite honestly the most impressed I've been with Addressables. WIth relatively little tweaking of the resulting Addressables Groups on generating them, they almost completely eliminated frame time spikes. If the gains for Addressable scenes could compare, it would only be through much more optimization of those groups.<br>
+As I'll go into a bit below, it's disappointing that this did not translate as well for loading entire scenes as Addressable prefabs.
+<br><br>
+
+So on to the main event; Which loading methods produce the least frame time spikes?<br>
+The answer is fairly straight-forward, but it's not a one-size-fits-all answer. Put simply, it depends on the scope of your project.<br>
+The two contenders are Asynchronous loading, and Addressable scenes. The crux is that to get anything out of Addressables you need to puzzle together which assets those scenes need and when, and create Addressables Groups which overlap as little as possible. This means that Addressables is a solution which is best integrated at the start of the project and requires attention throughout it to get the most out of it. It's time consuming.<br>
 <br>
-Basic (Scenemanagement.LoadScene())	Async (Scenemanagement.LoadSceneAsync())	Addressables (Addressables.LoadSceneAsync())	Addressables Prefab/GameObject (Addressables.LoadAssetAsync())
-Frame Time Comparison	High (lowers with subsequent loads?).	Medium (lowers with subsequent loads?).	Low	???
-Positives	Simplest to implement.	Lower frame time spikes than basic loading.
-Almost as simple to implement as basic scene streaming.		
-Negatives	Largest frame time spikes?		Puzzling together addressables groups and structuring scenes around them.	Puzzling together addressables groups and structuring scenes around them.
+Unity's SceneManagement.LoadSceneAsync() by comparison is as simple as adding that "Async" to the call. It will very slightly increase load times, which massively reduce frame time spikes on each call. In addition, it seemed to make frame time increases lower and lower each time an individual scene is loaded that same session.<br>
+<br>
+Streaming in scenes as prefabs using Addressables looked promising on paper given that it was a big bump for streaming in assets, but on implementing this I experienced the absolutely longest loading times of ANY test, and it didn't even result in smaller frame time spikes; on the contrary they were massive compared to Addressable scenes.<br>
+Admittedly, there's a lot of tweaking that can be done to the Addressables Groups, and I'm sure it can be improved to some degree.<br>
+<br><br>
+<img width="1280" height="720" alt="proj_4waysplit_gif01" src="https://github.com/user-attachments/assets/0e66f967-2c51-4da9-9607-904db4644482" />
+<br><br>
+To conclude, this is how I will be streaming scenes in Unity from now on:<br>
+Using Addressable scenes with Addressable GameObjects for long-term projects, and SceneManagement's Asynchronous loading for everything else.<br>
+Using the basic loading method advertised by most Unity tutorials seems like it shouldn't even be an option for loading additively, so I can say for certain I will not be doing this again.<br>
+<br>
+If I were to spend more time with this research, I have two main things I would want to focus on: Accurate recording of load times per streaming method, and a more in-depth look at Addressables Groups and how to structure them effectively.
+
 <br><br>
 
 <br><br><br><br>
