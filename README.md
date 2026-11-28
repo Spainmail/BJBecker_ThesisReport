@@ -108,27 +108,28 @@ To record this data, I implemented a log which displays every load time and a gr
 This is are the latest recorded data sets for each loading type, using the "Rocks" version of the southern scene to make the graphs more readable.<br>
 <br>
 Basic loading:
-<img width="1200" height="600" alt="PerformanceLog_20261123_1303 (Basic (Rocks))_Annotated" src="https://github.com/user-attachments/assets/f7441c28-f510-43cd-a088-42ff4d2553b9" />
+<img width="1400" height="600" alt="PerformanceLog_20261123_1303 (Basic (Rocks))_Annotated" src="https://github.com/user-attachments/assets/cf1583e8-e936-4e4b-b85c-51252185fa13" />
 <br>
 Asynchronous loading:
-<img width="1200" height="600" alt="PerformanceLog_20261123_1304 (Async (Rocks))_Annotated" src="https://github.com/user-attachments/assets/60b32288-8f5f-4a92-9225-1f27fb80aa6b" />
+<img width="1400" height="600" alt="PerformanceLog_20261123_1304 (Async (Rocks))_Annotated" src="https://github.com/user-attachments/assets/716af06c-a97d-451a-a1bc-8cb6d3a29afd" />
 <br>
 Addressables loading using scenes:
-<img width="1200" height="600" alt="PerformanceLog_20261123_1305 (Addressable Scenes (Rocks))_Annotated" src="https://github.com/user-attachments/assets/78c0cab0-51cb-4739-aae7-5d070346463a" />
+<img width="1400" height="600" alt="PerformanceLog_20261123_1305 (Addressable Scenes (Rocks))_Annotated" src="https://github.com/user-attachments/assets/f093d711-7b86-4a0d-b2c5-d6b1f9fe2ac6" />
 <br>
 Addressables loading using prefabs as scenes:
-<img width="1200" height="600" alt="PerformanceLog_20261123_1351 (Addressables (Prefab (Rocks)))_Annotated" src="https://github.com/user-attachments/assets/eb47e2da-fb14-477a-a257-3245b21399ba" />
+<img width="1400" height="600" alt="PerformanceLog_20261123_1351 (Addressables (Prefab (Rocks)))_Annotated" src="https://github.com/user-attachments/assets/60399787-8672-4624-8864-767a43f1bebd" />
 <br>
 
 <br><br>
 Scene loading breakdown:<br>
-||<b>Basic</b>|<b>Async</b>|<b>Addressables<br>(Scenes)</b>|<b>Addressables<br>(Prefabs)</b>|
-|<b>Highest load time</b>|
-|<b>Lowest load time</b>|
-|<b>Average FPS</b>|
-|<b>Average MS/Frame</b>|
-|<b>Highest MS/Frame</b>|
-|<b>Lowest MS/Frame</b>|
+| |Basic|Async|Addressables<br>(Scenes)|Addressables<br>(Prefabs)|
+|---|---|---|---|---|
+|<b>Highest load time</b>| 0.0199999921023846 sec | 0.866329094045796 sec | N/A | N/A |
+|<b>Lowest load time</b>| 0.0199999921023846 sec | 0.0280337932053953 sec | N/A | N/A |
+|<b>Average FPS</b>| 191,6 | 208,4 | 205,2 | 173,5 |
+|<b>Average MS/Frame</b>| 5,22ms | 4,80ms | 4,87ms | 5,76ms |
+|<b>Highest MS/Frame</b>| 868,74ms | 216,56ms | 182,02ms | 1544,54ms |
+|<b>Lowest MS/Frame</b>| 1,51ms | 1,34ms | 1,23ms | 1,57ms |
 
 
 <br><br>
