@@ -6,7 +6,9 @@
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img width="613" height="460" alt="AssetStreaming-crop" src="https://github.com/user-attachments/assets/a265ee91-dbe8-4da1-b049-82fbd963d952" />
-<br><br><br>
+<br>
+Download project build: <link>https://drive.google.com/file/d/1K9WolvBBbuJOM32_UENi9wTxAMOqakSe/view?usp=sharing</i>
+  <br><br><br>
 
 <h2>Introduktion</h2>
 <br>
@@ -124,8 +126,8 @@ Addressables loading using prefabs as scenes:
 Scene loading breakdown:<br>
 | |Basic|Async|Addressables<br>(Scenes)|Addressables<br>(Prefabs)|
 |---|---|---|---|---|
-|<b>Highest load time</b>| 0.0199999921023846 sec* | 0.866329094045796 sec | N/A** | N/A** |
-|<b>Lowest load time</b>| 0.0199999921023846 sec* | 0.0280337932053953 sec | N/A** | N/A** |
+|<b>Slowest load time</b>| 0.0199999921023846 sec* | 0.866329094045796 sec | N/A** | N/A** |
+|<b>Fastest load time</b>| 0.0199999921023846 sec* | 0.0280337932053953 sec | N/A** | N/A** |
 |<b>Average FPS</b>| 191,6 | 208,4 | 205,2 | 173,5 |
 |<b>Average MS/Frame</b>| 5,22ms | 4,80ms | 4,87ms | 5,76ms |
 |<b>Highest MS/Frame</b>| 868,74ms | 216,56ms | 182,02ms | 1544,54ms |
