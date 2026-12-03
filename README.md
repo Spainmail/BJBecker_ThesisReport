@@ -6,8 +6,6 @@
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img width="613" height="460" alt="AssetStreaming-crop" src="https://github.com/user-attachments/assets/a265ee91-dbe8-4da1-b049-82fbd963d952" />
-<br>
-Download project build: <link>https://drive.google.com/file/d/1K9WolvBBbuJOM32_UENi9wTxAMOqakSe/view?usp=sharing</i>
   <br><br><br>
 
 <h2>Introduktion</h2>
@@ -166,11 +164,7 @@ To conclude, this is how I will be streaming scenes in Unity from now on:<br>
 Using Addressable scenes with Addressable GameObjects for long-term projects, and SceneManagement's Asynchronous loading for everything else.<br>
 Using the basic loading method advertised by most Unity tutorials seems like it shouldn't even be an option for loading additively, so I can say for certain I will not be doing this again.<br>
 <br>
-If I were to spend more time with this research, I have two main things I would want to focus on: Accurate recording of load times per streaming method, and a more in-depth look at Addressables Groups and how to structure them effectively.
-
+If I were to spend more time with this research, I have two main things I would want to focus on: Accurate recording of load times per streaming method, and a more in-depth look at Addressables Groups and how to structure them effectively.<br>
+<br><br><br>
+Download project buildhere: <link>https://drive.google.com/file/d/1K9WolvBBbuJOM32_UENi9wTxAMOqakSe/view?usp=sharing</i>
 <br><br>
-
-<br><br><br><br>
-Sources and references:<br>
-- Add links to addressables tutorial and batching draw calls tutorial.
-- Talks
